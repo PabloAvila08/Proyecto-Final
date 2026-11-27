@@ -9,13 +9,19 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-    public function up(): void
-    {
-        Schema::create('gastos', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
-        });
-    }
+public function up(): void
+{
+    Schema::create('gastos', function (Blueprint $table) {
+        $table->id();
+        $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+        $table->date('fecha');
+        $table->string('descripcion');
+        $table->enum('forma_pago', ['efectivo', 'credito', 'debito']);
+        $table->decimal('monto', 10, 2);
+        $table->string('imagen')->nullable();
+        $table->timestamps();
+    });
+}
 
     /**
      * Reverse the migrations.

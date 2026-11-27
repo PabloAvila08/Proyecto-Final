@@ -9,13 +9,15 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-    public function up(): void
-    {
-        Schema::create('categoria_gasto_tabla', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
-        });
-    }
+public function up(): void
+{
+    Schema::create('categoria_gasto_tabla', function (Blueprint $table) {
+        $table->id();
+        $table->foreignId('gasto_id')->constrained('gastos')->cascadeOnDelete();
+        $table->foreignId('categoria_id')->constrained('categorias')->cascadeOnDelete();
+        $table->timestamps();
+    });
+}
 
     /**
      * Reverse the migrations.

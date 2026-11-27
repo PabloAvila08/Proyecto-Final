@@ -2,16 +2,26 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Categoria;
 use Illuminate\Database\Seeder;
 
 class CategoriaSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        //
+        $categorias = [
+            'Alimentación',
+            'Transporte',
+            'Servicios',
+            'Salud',
+            'Entretenimiento',
+            'Educación',
+            'Hogar',
+            'Otros',
+        ];
+
+        foreach ($categorias as $nombre) {
+            Categoria::firstOrCreate(['clasificacion' => $nombre]);
+        }
     }
 }
